@@ -1,16 +1,14 @@
+// chattr: the CJK webfonts (~41MB of woff2) are not bundled — the single-file
+// build must stay small enough to ship inside the desktop app. CJK slide text
+// falls back to system fonts; the menu offers common system families instead.
 export const FONTS = [
-  { label: '默认字体', value: '' },
-  { label: '思源黑体', value: 'SourceHanSans' },
-  { label: '思源宋体', value: 'SourceHanSerif' },
-  { label: '文鼎PL楷体', value: 'WenDingPLKaiTi' },
-  { label: '文鼎PL宋体', value: 'WenDingPLSongTi' },
-  { label: '朱雀仿宋', value: 'ZhuQueFangSong' },
-  { label: '霞鹜文楷', value: 'LXGWWenKai' },
-  { label: '霞鹜新致宋', value: 'LXGWNeoZhiSong' },
-  { label: '霞鹜新晰黑', value: 'LXGWNeoXiHei' },
-  { label: '阿里巴巴普惠体', value: 'AlibabaPuHuiTi' },
-  { label: '得意黑', value: 'DeYiHei' },
-  { label: 'MiSans', value: 'MiSans' },
+  { label: 'Default font', value: '' },
+  { label: 'Arial', value: 'Arial' },
+  { label: 'Georgia', value: 'Georgia' },
+  { label: 'Times New Roman', value: 'Times New Roman' },
+  { label: 'Courier New', value: 'Courier New' },
+  { label: 'Segoe UI', value: 'Segoe UI' },
+  { label: 'Microsoft YaHei', value: 'Microsoft YaHei' },
   { label: 'Source Serif 4', value: 'SourceSerif4' },
   { label: 'JetBrains Mono', value: 'JetBrainsMono' },
   { label: 'Literata', value: 'Literata' },

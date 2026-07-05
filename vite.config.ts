@@ -5,12 +5,21 @@ import Icons from 'unplugin-icons/vite'
 import { FileSystemIconLoader } from 'unplugin-icons/loaders'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 
 // https://vitejs.dev/config/
 export default defineConfig({
   base: '',
+  // chattr: everything inlined into one index.html so the app can load the
+  // editor over file:// inside WebView2 (external ESM chunks are CORS-blocked
+  // on the file scheme; a single inline module script is not).
+  build: {
+    assetsInlineLimit: 100000000,
+    chunkSizeWarningLimit: 100000000,
+  },
   plugins: [
     vue(),
+    viteSingleFile({ removeViteModuleLoader: true }),
     Components({
       dirs: [],
       resolvers: [

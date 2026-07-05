@@ -15,7 +15,9 @@ import { useScreenStore, useMainStore, useSnapshotStore, useSlidesStore } from '
 import { LOCALSTORAGE_KEY_DISCARDED_DB } from '@/configs/storage'
 import { deleteDiscardedDB } from '@/utils/database'
 import { isPC } from '@/utils/common'
-import api from '@/services'
+import useImport from '@/hooks/useImport'
+import useExport from '@/hooks/useExport'
+import { installChattrBridge } from '@/chattr-bridge'
 
 import Editor from './views/Editor/index.vue'
 import Screen from './views/Screen/index.vue'
@@ -38,6 +40,13 @@ if (import.meta.env.MODE !== 'development') {
   window.onbeforeunload = () => false
 }
 
+// chattr: the host app drives import/export over the WebView2 bridge.
+// Hooks are created here (they need the component/pinia context) and
+// handed to the bridge module.
+const { importPPTXFile, exporting: importing } = useImport() // the hook names its busy ref `exporting`
+const { exportPPTX, exporting } = useExport()
+installChattrBridge({ importPPTXFile, importing, exportPPTX, exporting })
+
 onMounted(async () => {
   if (isAudienceMode) {
     slidesStore.setSlides([{
@@ -47,8 +56,13 @@ onMounted(async () => {
     screenStore.setScreening(true)
   }
   else {
-    const slides = await api.getMockData('slides')
-    slidesStore.setSlides(slides)
+    // chattr: boot with one blank slide instead of fetching the demo deck —
+    // XHR for ./mocks/*.json fails over file://, and the host app loads the
+    // real document via the bridge immediately anyway.
+    slidesStore.setSlides([{
+      id: nanoid(10),
+      elements: [],
+    }])
 
     await deleteDiscardedDB()
     snapshotStore.initSnapshotDatabase()
