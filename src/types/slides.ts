@@ -37,11 +37,11 @@ export const enum ElementTypes {
 /**
  * 渐变
  * 
- * type: 渐变类型（径向、线性）
+ * type: 渐变Type (径向, Linear)
  * 
- * colors: 渐变颜色列表（pos: 百分比位置；color: 颜色）
+ * colors: 渐变Color列表 (pos: 百分比Position; color: Color)
  * 
- * rotate: 渐变角度（线性渐变）
+ * rotate: 渐变角度 (Linear gradient)
  */
 export type GradientType = 'linear' | 'radial'
 export type GradientColor = {
@@ -59,13 +59,13 @@ export type LineStyleType = 'solid' | 'dashed' | 'dotted'
 /**
  * 元素阴影
  * 
- * h: 水平偏移量
+ * h: Horizontal偏移量
  * 
- * v: 垂直偏移量
+ * v: Vertical偏移量
  * 
- * blur: 模糊程度
+ * blur: Blur程度
  * 
- * color: 阴影颜色
+ * color: 阴影Color
  */
 export interface PPTElementShadow {
   h: number
@@ -75,13 +75,13 @@ export interface PPTElementShadow {
 }
 
 /**
- * 元素边框
+ * 元素Border
  * 
- * style?: 边框样式（实线或虚线）
+ * style?: BorderStyle (实线或虚线)
  * 
- * width?: 边框宽度
+ * width?: Border宽度
  * 
- * color?: 边框颜色
+ * color?: BorderColor
  */
 export interface PPTElementOutline {
   style?: LineStyleType
@@ -92,11 +92,11 @@ export interface PPTElementOutline {
 export type ElementLinkType = 'web' | 'slide'
 
 /**
- * 元素超链接
+ * 元素Hyperlink
  * 
- * type: 链接类型（网页、幻灯片页面）
+ * type: 链接Type (网页, Slide pages)
  * 
- * target: 目标地址（网页链接、幻灯片页面ID）
+ * target: 目标地址 (Web link, Slide pagesID)
  */
 export interface PPTElementLink {
   type: ElementLinkType
@@ -109,25 +109,25 @@ export type TextAlignVertical = 'top' | 'middle' | 'bottom'
 
 
 /**
- * 元素通用属性
+ * 元素General属性
  * 
  * id: 元素ID
  * 
- * left: 元素水平方向位置（距离画布左侧）
+ * left: 元素Horizontal方向Position (距离画布左侧)
  * 
- * top: 元素垂直方向位置（距离画布顶部）
+ * top: 元素Vertical方向Position (距离画布顶部)
  * 
- * lock?: 锁定元素
+ * lock?: Lock元素
  * 
- * groupId?: 组合ID（拥有相同组合ID的元素即为同一组合元素成员）
+ * groupId?: GroupID (拥有相同GroupID的元素即为同一Group元素成员)
  * 
  * width: 元素宽度
  * 
  * height: 元素高度
  * 
- * rotate: 旋转角度
+ * rotate: Rotate角度
  * 
- * link?: 超链接
+ * link?: Hyperlink
  * 
  * name?: 元素名
  */
@@ -149,39 +149,39 @@ export type TextType = 'title' | 'subtitle' | 'content' | 'item' | 'itemTitle' |
 export type TextInset = [number, number, number, number]
 
 /**
- * 文本元素
+ * Text元素
  * 
- * type: 元素类型（text）
+ * type: 元素Type (text)
  * 
- * content: 文本内容（HTML字符串）
+ * content: TextContent (HTML字符串)
  * 
- * defaultFontName: 默认字体（会被文本内容中的HTML内联样式覆盖）
+ * defaultFontName: 默认字体 (会被TextContentMedium的HTML内联Style覆盖)
  * 
- * defaultColor: 默认颜色（会被文本内容中的HTML内联样式覆盖）
+ * defaultColor: 默认Color (会被TextContentMedium的HTML内联Style覆盖)
  * 
- * outline?: 边框
+ * outline?: Border
  * 
- * fill?: 填充色
+ * fill?: Fill色
  * 
- * lineHeight?: 行高（倍），默认1.5
+ * lineHeight?: 行高 (x), 默认1.5
  * 
- * wordSpace?: 字间距，默认0
+ * wordSpace?: 字间距, 默认0
  * 
- * opacity?: 不透明度，默认1
+ * opacity?: Opacity, 默认1
  * 
  * shadow?: 阴影
  * 
- * paragraphSpace?: 段间距，默认5px
+ * paragraphSpace?: 段间距, 默认5px
  * 
- * vertical?: 竖向文本
+ * vertical?: PortraitText
  * 
- * textType?: 文本类型
+ * textType?: TextType
  * 
- * inset?: 内边距（上、右、下、左），默认[10, 10, 10, 10]
+ * inset?: 内边距 (上, 右, 下, 左), 默认[10, 10, 10, 10]
  *
- * fixedHeight?: 固定文本框自适应轴尺寸，横排文本固定高度，竖排文本固定宽度
+ * fixedHeight?: 固定Text box自适应轴尺寸, 横排Text固定高度, 竖排Text固定宽度
  *
- * vAlign?: 文本框内垂直对齐方向，仅fixedHeight为真时有效，默认top
+ * vAlign?: Text box内Vertical对齐方向, 仅fixedHeight为真时有效, 默认top
  */
 export interface PPTTextElement extends PPTBaseElement {
   type: 'text'
@@ -204,11 +204,11 @@ export interface PPTTextElement extends PPTBaseElement {
 
 
 /**
- * 图片翻转、形状翻转
+ * ImageFlip, ShapeFlip
  * 
- * flipH?: 水平翻转
+ * flipH?: Flip horizontal
  * 
- * flipV?: 垂直翻转
+ * flipV?: Flip vertical
  */
 export interface ImageOrShapeFlip {
   flipH?: boolean
@@ -216,23 +216,23 @@ export interface ImageOrShapeFlip {
 }
 
 /**
- * 图片滤镜
+ * Image滤镜
  * 
  * https://developer.mozilla.org/zh-CN/docs/Web/CSS/filter
  * 
- * 'blur'?: 模糊，默认0（px）
+ * 'blur'?: Blur, 默认0 (px)
  * 
- * 'brightness'?: 亮度，默认100（%）
+ * 'brightness'?: Brightness, 默认100 (%)
  * 
- * 'contrast'?: 对比度，默认100（%）
+ * 'contrast'?: Contrast, 默认100 (%)
  * 
- * 'grayscale'?: 灰度，默认0（%）
+ * 'grayscale'?: Grayscale, 默认0 (%)
  * 
- * 'saturate'?: 饱和度，默认100（%）
+ * 'saturate'?: Saturation, 默认100 (%)
  * 
- * 'hue-rotate'?: 色相旋转，默认0（deg）
+ * 'hue-rotate'?: HueRotate, 默认0 (deg)
  * 
- * 'opacity'?: 不透明度，默认100（%）
+ * 'opacity'?: Opacity, 默认100 (%)
  */
 export type ImageElementFilterKeys = 'blur' | 'brightness' | 'contrast' | 'grayscale' | 'saturate' | 'hue-rotate' | 'opacity' | 'sepia' | 'invert'
 export interface ImageElementFilters {
@@ -250,11 +250,11 @@ export interface ImageElementFilters {
 export type ImageClipDataRange = [[number, number], [number, number]]
 
 /**
- * 图片裁剪
+ * ImageCrop
  * 
- * range: 裁剪范围，例如：[[10, 10], [90, 90]] 表示裁取原图从左上角 10%, 10% 到 90%, 90% 的范围
+ * range: Crop范围, 例如: [[10, 10], [90, 90]] 表示裁取原图从左上角 10%, 10% 到 90%, 90% 的范围
  * 
- * shape: 裁剪形状，见 configs/imageClip.ts CLIPPATHS 
+ * shape: CropShape, 见 configs/imageClip.ts CLIPPATHS 
  */
 export interface ImageElementClip {
   range: ImageClipDataRange
@@ -264,31 +264,31 @@ export interface ImageElementClip {
 export type ImageType = 'pageFigure' | 'itemFigure' | 'background'
 
 /**
- * 图片元素
+ * Image元素
  * 
- * type: 元素类型（image）
+ * type: 元素Type (image)
  * 
- * fixedRatio: 固定图片宽高比例
+ * fixedRatio: 固定Image宽高比例
  * 
- * src: 图片地址
+ * src: Image地址
  * 
- * outline?: 边框
+ * outline?: Border
  * 
- * filters?: 图片滤镜
+ * filters?: Image滤镜
  * 
- * clip?: 裁剪信息
+ * clip?: Crop信息
  * 
- * flipH?: 水平翻转
+ * flipH?: Flip horizontal
  * 
- * flipV?: 垂直翻转
+ * flipV?: Flip vertical
  * 
  * shadow?: 阴影
  * 
  * radius?: 圆角半径
  * 
- * colorMask?: 颜色蒙版
+ * colorMask?: Color蒙版
  * 
- * imageType?: 图片类型
+ * imageType?: ImageType
  */
 export interface PPTImageElement extends PPTBaseElement {
   type: 'image'
@@ -306,25 +306,25 @@ export interface PPTImageElement extends PPTBaseElement {
 }
 
 /**
- * 形状内文本
+ * Shape内Text
  * 
- * content: 文本内容（HTML字符串）
+ * content: TextContent (HTML字符串)
  * 
- * defaultFontName: 默认字体（会被文本内容中的HTML内联样式覆盖）
+ * defaultFontName: 默认字体 (会被TextContentMedium的HTML内联Style覆盖)
  * 
- * defaultColor: 默认颜色（会被文本内容中的HTML内联样式覆盖）
+ * defaultColor: 默认Color (会被TextContentMedium的HTML内联Style覆盖)
  * 
- * align: 文本对齐方向（垂直方向）
+ * align: Text对齐方向 (Vertical方向)
  * 
- * lineHeight?: 行高（倍），默认1.5
+ * lineHeight?: 行高 (x), 默认1.5
  * 
- * wordSpace?: 字间距，默认0
+ * wordSpace?: 字间距, 默认0
  * 
- * paragraphSpace?: 段间距，默认5px
+ * paragraphSpace?: 段间距, 默认5px
  * 
- * type: 文本类型
+ * type: TextType
  * 
- * inset?: 文本内边距（上、右、下、左），默认[10, 10, 10, 10]
+ * inset?: Text内边距 (上, 右, 下, 左), 默认[10, 10, 10, 10]
  */
 export interface ShapeText {
   content: string
@@ -339,41 +339,41 @@ export interface ShapeText {
 }
 
 /**
- * 形状元素
+ * Shape元素
  * 
- * type: 元素类型（shape）
+ * type: 元素Type (shape)
  * 
- * viewBox: SVG的viewBox属性，例如 [1000, 1000] 表示 '0 0 1000 1000'
+ * viewBox: SVG的viewBox属性, 例如 [1000, 1000] 表示 '0 0 1000 1000'
  * 
- * path: 形状路径，SVG path 的 d 属性
+ * path: Shape路径, SVG path 的 d 属性
  * 
- * fixedRatio: 固定形状宽高比例
+ * fixedRatio: 固定Shape宽高比例
  * 
- * fill: 填充，不存在渐变时生效
+ * fill: Fill, 不存在渐变时生效
  * 
- * gradient?: 渐变，该属性存在时将优先作为填充
+ * gradient?: 渐变, 该属性存在时将优先作为Fill
  * 
- * pattern?: 图案，该属性存在时将优先作为填充
+ * pattern?: 图案, 该属性存在时将优先作为Fill
  * 
- * outline?: 边框
+ * outline?: Border
  * 
- * opacity?: 不透明度
+ * opacity?: Opacity
  * 
- * flipH?: 水平翻转
+ * flipH?: Flip horizontal
  * 
- * flipV?: 垂直翻转
+ * flipV?: Flip vertical
  * 
  * shadow?: 阴影
  * 
- * special?: 特殊形状（标记一些难以解析的形状，例如路径使用了 L Q C A 以外的类型，该类形状在导出后将变为图片的形式）
+ * special?: 特殊Shape (标记一些难以解析的Shape, 例如路径使用了 L Q C A 以外的Type, 该类Shape在Export后将变为Image的形式)
  * 
- * text?: 形状内文本
+ * text?: Shape内Text
  * 
- * pathFormula?: 形状路径计算公式
- * 一般情况下，形状的大小变化时仅由宽高基于 viewBox 的缩放比例来调整形状，而 viewBox 本身和 path 不会变化，
- * 但也有一些形状希望能更精确的控制一些关键点的位置，此时就需要提供路径计算公式，通过在缩放时更新 viewBox 并重新计算 path 来重新绘制形状
+ * pathFormula?: Shape路径计算Formula
+ * 一般情况下, Shape的LargeSmall变化时仅由宽高基于 viewBox 的Zoom比例来调整Shape, 而 viewBox 本身和 path 不会变化, 
+ * 但也有一些Shape希望能更精确的控制一些Off键Point的Position, 此时就需要提供路径计算Formula, 通过在Zoom时更新 viewBox 并重新计算 path 来重新绘制Shape
  * 
- * keypoints?: 关键点位置百分比
+ * keypoints?: Off键PointPosition百分比
  */
 export interface PPTShapeElement extends PPTBaseElement {
   type: 'shape'
@@ -399,31 +399,31 @@ export type LinePoint = '' | 'arrow' | 'dot'
 export type Broken2LineDirection = 'horizontal' | 'vertical'
 
 /**
- * 线条元素
+ * Line元素
  * 
- * type: 元素类型（line）
+ * type: 元素Type (line)
  * 
- * start: 起点位置（[x, y]）
+ * start: 起PointPosition ([x, y])
  * 
- * end: 终点位置（[x, y]）
+ * end: 终PointPosition ([x, y])
  * 
- * style: 线条样式（实线、虚线、点线）
+ * style: LineStyle (实线, 虚线, Point线)
  * 
- * color: 线条颜色
+ * color: LineColor
  * 
- * points: 端点样式（[起点样式, 终点样式]，可选：无、箭头、圆点）
+ * points: 端PointStyle ([起PointStyle, 终PointStyle], 可选: None, Arrow, 圆Point)
  * 
  * shadow?: 阴影
  * 
- * broken?: 折线控制点位置（[x, y]）
+ * broken?: 折线控制PointPosition ([x, y])
  * 
- * broken2?: 双折线控制点位置（[x, y]）
+ * broken2?: 双折线控制PointPosition ([x, y])
  * 
  * broken2Direction?: 双折线方向
  * 
- * curve?: 二次曲线控制点位置（[x, y]）
+ * curve?: 二次Curve控制PointPosition ([x, y])
  * 
- * cubic?: 三次曲线控制点位置（[[x1, y1], [x2, y2]]）
+ * cubic?: 三次Curve控制PointPosition ([[x1, y1], [x2, y2]])
  */
 export interface PPTLineElement extends Omit<PPTBaseElement, 'height' | 'rotate'> {
   type: 'line'
@@ -455,25 +455,25 @@ export interface ChartData {
 }
 
 /**
- * 图表元素
+ * Chart元素
  * 
- * type: 元素类型（chart）
+ * type: 元素Type (chart)
  * 
- * fill?: 填充色
+ * fill?: Fill色
  * 
- * chartType: 图表基础类型（bar/line/pie），所有图表类型都是由这三种基本类型衍生而来
+ * chartType: Chart基础Type (bar/line/pie), 所有ChartType都是由这三种基本Type衍生而来
  * 
- * data: 图表数据
+ * data: Chart数据
  * 
  * options: 扩展选项
  * 
- * outline?: 边框
+ * outline?: Border
  * 
- * themeColors: 主题色
+ * themeColors: Theme色
  * 
- * textColor?: 坐标和文字颜色
+ * textColor?: Position和Text color
  * 
- * lineColor?: 网格颜色
+ * lineColor?: 网格Color
  */
 export interface PPTChartElement extends PPTBaseElement {
   type: 'chart'
@@ -489,21 +489,21 @@ export interface PPTChartElement extends PPTBaseElement {
 
 
 /**
- * 表格单元格样式
+ * Table单元格Style
  * 
- * bold?: 加粗
+ * bold?: Bold
  * 
- * em?: 斜体
+ * em?: Italic
  * 
- * underline?: 下划线
+ * underline?: Underline
  * 
- * strikethrough?: 删除线
+ * strikethrough?: Strikethrough
  * 
- * color?: 字体颜色
+ * color?: 字体Color
  * 
- * backcolor?: 填充色
+ * backcolor?: Fill色
  * 
- * fontsize?: 字体大小
+ * fontsize?: 字体LargeSmall
  * 
  * fontname?: 字体
  * 
@@ -524,7 +524,7 @@ export interface TableCellStyle {
 
 
 /**
- * 表格单元格
+ * Table单元格
  * 
  * id: 单元格ID
  * 
@@ -532,9 +532,9 @@ export interface TableCellStyle {
  * 
  * rowspan: 合并行数
  * 
- * text: 文字内容
+ * text: TextContent
  * 
- * style?: 单元格样式
+ * style?: 单元格Style
  */
 export interface TableCell {
   id: string
@@ -545,17 +545,17 @@ export interface TableCell {
 }
 
 /**
- * 表格主题
+ * TableTheme
  * 
- * color: 主题色
+ * color: Theme色
  * 
- * rowHeader: 标题行
+ * rowHeader: Header row
  * 
- * rowFooter: 汇总行
+ * rowFooter: Total row
  * 
- * colHeader: 第一列
+ * colHeader: First column
  * 
- * colFooter: 最后一列
+ * colFooter: Last column
  */
 export interface TableTheme {
   color: string
@@ -566,19 +566,19 @@ export interface TableTheme {
 }
 
 /**
- * 表格元素
+ * Table元素
  * 
- * type: 元素类型（table）
+ * type: 元素Type (table)
  * 
- * outline: 边框
+ * outline: Border
  * 
- * theme?: 主题
+ * theme?: Theme
  * 
- * colWidths: 列宽数组，如[0.3, 0.5, 0.2]表示三列宽度分别占总宽度的30%, 50%, 20%
+ * colWidths: 列宽数组, 如[0.3, 0.5, 0.2]表示三列宽度分别占总宽度的30%, 50%, 20%
  * 
- * cellMinHeight: 单元格最小高度
+ * cellMinHeight: 单元格最Small高度
  * 
- * data: 表格数据
+ * data: Table数据
  */
 export interface PPTTableElement extends PPTBaseElement {
   type: 'table'
@@ -591,21 +591,21 @@ export interface PPTTableElement extends PPTBaseElement {
 
 
 /**
- * LaTeX元素（公式）
+ * LaTeX元素 (Formula)
  * 
- * type: 元素类型（latex）
+ * type: 元素Type (latex)
  * 
  * latex: latex代码
  * 
  * path: svg path
  * 
- * color: 颜色
+ * color: Color
  * 
  * strokeWidth: 路径宽度
  * 
  * viewBox: SVG的viewBox属性
  * 
- * fixedRatio: 固定形状宽高比例
+ * fixedRatio: 固定Shape宽高比例
  */
 export interface PPTLatexElement extends PPTBaseElement {
   type: 'latex'
@@ -618,17 +618,17 @@ export interface PPTLatexElement extends PPTBaseElement {
 }
 
 /**
- * 视频元素
+ * Video元素
  * 
- * type: 元素类型（video）
+ * type: 元素Type (video)
  * 
- * src: 视频地址
+ * src: Video地址
  * 
- * autoplay: 自动播放
+ * autoplay: AutoPlay
  * 
- * poster: 预览封面
+ * poster: PreviewCover
  * 
- * ext: 视频后缀，当资源链接缺少后缀时用该字段确认资源类型
+ * ext: Video后缀, 当资源链接缺少后缀时用该字段Confirm资源Type
  */
 export interface PPTVideoElement extends PPTBaseElement {
   type: 'video'
@@ -639,21 +639,21 @@ export interface PPTVideoElement extends PPTBaseElement {
 }
 
 /**
- * 音频元素
+ * Audio元素
  * 
- * type: 元素类型（audio）
+ * type: 元素Type (audio)
  * 
  * fixedRatio: 固定图标宽高比例
  * 
- * color: 图标颜色
+ * color: 图标Color
  * 
- * loop: 循环播放
+ * loop: LoopPlay
  * 
- * autoplay: 自动播放
+ * autoplay: AutoPlay
  * 
- * src: 音频地址
+ * src: Audio地址
  * 
- * ext: 音频后缀，当资源链接缺少后缀时用该字段确认资源类型
+ * ext: Audio后缀, 当资源链接缺少后缀时用该字段Confirm资源Type
  */
 export interface PPTAudioElement extends PPTBaseElement {
   type: 'audio'
@@ -672,19 +672,19 @@ export type AnimationType = 'in' | 'out' | 'attention'
 export type AnimationTrigger = 'click' | 'meantime' | 'auto'
 
 /**
- * 元素动画
+ * 元素Animation
  * 
- * id: 动画id
+ * id: Animationid
  * 
  * elId: 元素ID
  * 
- * effect: 动画效果
+ * effect: Animation效果
  * 
- * type: 动画类型（入场、退场、强调）
+ * type: AnimationType (Entrance, Exit, Emphasis)
  * 
- * duration: 动画持续时间
+ * duration: Animation持续时间
  * 
- * trigger: 动画触发方式(click - 单击时、meantime - 与上一动画同时、auto - 上一动画之后)
+ * trigger: Animation触发方式(click - 单击时, meantime - With previous, auto - After previous)
  */
 export interface PPTAnimation {
   id: string
@@ -703,13 +703,13 @@ export interface SlideBackgroundImage {
 }
 
 /**
- * 幻灯片背景
+ * Slides背景
  * 
- * type: 背景类型（纯色、图片、渐变）
+ * type: 背景Type (纯色, Image, 渐变)
  * 
- * color?: 背景颜色（纯色）
+ * color?: 背景Color (纯色)
  * 
- * image?: 图片背景
+ * image?: Image背景
  * 
  * gradientType?: 渐变背景
  */
@@ -747,7 +747,7 @@ export interface SectionTag {
 export type SlideType = 'cover' | 'contents' | 'transition' | 'content' | 'end'
 
 /**
- * 幻灯片页面
+ * Slide pages
  * 
  * id: 页面ID
  * 
@@ -759,11 +759,11 @@ export type SlideType = 'cover' | 'contents' | 'transition' | 'content' | 'end'
  * 
  * background?: 页面背景
  * 
- * animations?: 元素动画集合
+ * animations?: 元素Animation集合
  * 
  * turningMode?: 翻页方式
  * 
- * slideType?: 页面类型
+ * slideType?: 页面Type
  */
 export interface Slide {
   id: string
@@ -778,13 +778,13 @@ export interface Slide {
 }
 
 /**
- * 幻灯片主题
+ * SlidesTheme
  * 
- * backgroundColor: 页面背景颜色
+ * backgroundColor: 页面背景Color
  * 
- * themeColor: 主题色，用于默认创建的形状颜色等
+ * themeColor: Theme色, 用于默认创建的ShapeColor等
  * 
- * fontColor: 字体颜色
+ * fontColor: 字体Color
  * 
  * fontName: 字体
  */
