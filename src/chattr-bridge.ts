@@ -143,5 +143,18 @@ export function installChattrBridge(deps: BridgeDeps) {
       bridge.onCommand(m as { cmd?: string })
     })
   } catch { /* plain browser */ }
+
+  // Right-click on highlighted text → hand the selection to the host app's
+  // Cortex/Note/To-agent menu. Capture-phase so it beats PPTist's own
+  // element context menus, but ONLY when text is selected — element
+  // right-clicks (no selection) keep PPTist's menus.
+  document.addEventListener('contextmenu', e => {
+    const sel = String(window.getSelection?.() ?? '').trim()
+    if (!sel) return
+    e.preventDefault()
+    e.stopPropagation()
+    post({ type: 'selection', text: sel, x: e.clientX, y: e.clientY })
+  }, true)
+
   post({ type: 'ready' })
 }
