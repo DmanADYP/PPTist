@@ -118,5 +118,26 @@ usePasteEvent()
 .layout-content-right {
   width: 260px;
   height: 100%;
+  flex-shrink: 0;
+}
+
+// chattr: the editor lives in a resizable workspace pane, so the viewport
+// can get NARROW — shed chrome progressively and give the canvas the room.
+// (CanvasTool has its own breakpoints at 1600/1200/1000 already.)
+@media screen and (width <= 1000px) {
+  .layout-content-right {
+    display: none;
+  }
+  .layout-content-center {
+    width: calc(100% - 160px);
+  }
+}
+@media screen and (width <= 680px) {
+  .layout-content-left {
+    display: none;
+  }
+  .layout-content-center {
+    width: 100%;
+  }
 }
 </style>

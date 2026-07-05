@@ -367,4 +367,22 @@ const openAIPPTDialog = () => {
   display: inline-block;
   height: 30px;
 }
+
+// chattr: keep the header usable in a narrow workspace pane.
+@media screen and (width <= 800px) {
+  .github-link {
+    display: none;
+  }
+  .title .title-text {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media screen and (width <= 560px) {
+  .title .title-text {
+    max-width: 110px;
+  }
+}
 </style>
