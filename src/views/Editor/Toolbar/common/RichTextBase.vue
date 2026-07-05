@@ -124,7 +124,7 @@
     </ButtonGroup>
 
     <ButtonGroup class="row" passive>
-      <Popover trigger="click" v-model:value="AIPopoverVisible" style="width: 25%;">
+      <Popover v-if="CLOUD_AI_ENABLED" trigger="click" v-model:value="AIPopoverVisible" style="width: 25%;">
         <template #content>
           <PopoverMenuItem center @click="execAI('Polish rewrite')">Polish</PopoverMenuItem>
           <PopoverMenuItem center @click="execAI('Expand and enrich')">Expand</PopoverMenuItem>
@@ -138,6 +138,7 @@
       </Popover>
       <CheckboxButton
         style="flex: 1;"
+        :first="!CLOUD_AI_ENABLED"
         v-tooltip="'Clear formatting'"
         @click="emitRichTextCommand('clear')"
       ><i-icon-park-outline:format /></CheckboxButton>
@@ -264,6 +265,7 @@ import api from '@/services'
 import { useMainStore } from '@/store'
 import emitter, { EmitterEvents } from '@/utils/emitter'
 import { FONTS } from '@/configs/font'
+import { CLOUD_AI_ENABLED } from '@/chattr-bridge'
 import useTextFormatPainter from '@/hooks/useTextFormatPainter'
 import message from '@/utils/message'
 import { htmlToText } from '@/utils/common'

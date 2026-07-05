@@ -18,6 +18,11 @@ import type { Ref } from 'vue'
 import { useSlidesStore } from '@/store'
 import type { Slide } from '@/types/slides'
 
+// PPTist's AI features (AIPPT, AI writing) call the upstream cloud at
+// server.pptist.cn — dead weight in the offline bundled build, so the UI
+// entries are hidden. Flip to re-enable if chattr ever proxies them.
+export const CLOUD_AI_ENABLED = false
+
 interface BridgeDeps {
   importPPTXFile: (files: File[], options?: { cover?: boolean }) => void
   importing: Ref<boolean>
